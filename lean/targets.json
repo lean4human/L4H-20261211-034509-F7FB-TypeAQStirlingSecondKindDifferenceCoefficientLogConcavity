@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-034509-F7FB-TypeAQStirlingSecondKindDifferenceCoefficientLogConcavity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every such triple $(n,p,j)$, form the polynomial\n$$\n\\begin{aligned}\nS_2^{n,p,j}(q)={}&S_q(p,j)S_q(n,p)S_q(n+1,j+1)\\\\\n&-S_q(p+1,j+1)S_q(n+1,p+1)S_q(n,j).\n\\end{aligned}\n$$\n\nConjecture that its coefficient sequence is log-concave. For a nonzero polynomial of degree $d$, put $a_t=[q^t]S_2^{n,p,j}(q)$ for $0\\le t\\le d$, including the zero coefficients at missing powers. Then\n$$\na_t^2\\ge a_{t-1}a_{t+1}\\qquad\\text{for all }1\\le t<d.\n$$\nThe condition is vacuous for the zero polynomial.",
+          "title": "Gy’s coefficient log-concavity conjecture for type A q-Stirling differences of the second kind",
+          "value": "The conjecture asks for inequalities between neighboring coefficients of the difference of two products of second-kind Stirling polynomials of type A."
+        },
+        "zh": {
+          "statement": "对每组这样的 $(n,p,j)$，定义多项式\n$$\n\\begin{aligned}\nS_2^{n,p,j}(q)={}&S_q(p,j)S_q(n,p)S_q(n+1,j+1)\\\\\n&-S_q(p+1,j+1)S_q(n+1,p+1)S_q(n,j).\n\\end{aligned}\n$$\n\n猜想它的系数序列是对数凹的。若多项式非零且次数为 $d$，令 $a_t=[q^t]S_2^{n,p,j}(q)$，其中 $0\\le t\\le d$，并保留缺项的零系数。猜想要求对每个内部指标均有\n$$\na_t^2\\ge a_{t-1}a_{t+1}\\qquad(1\\le t<d).\n$$\n零多项式没有需要检验的指标。",
+          "title": "Gy 关于 A 型第二类 q-Stirling 数三重积差系数对数凹性的猜想",
+          "value": "本猜想要求 A 型第二类 Stirling 多项式的两个三重积之差满足相邻系数之间的对数凹不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "René Gy"
+        ],
+        "locator": "Section 5, printed page 15, the second-kind clause of the unnumbered coefficient log-concavity conjecture immediately after Conjecture 5.2.",
+        "path": "README.md",
+        "prior_credit": "René Gy defined the triple-product difference and proposed the coefficient log-concavity conjecture in his 2026 paper. He reported numerical verification through twenty for the largest index.",
+        "revision": "9f73fb5c008c90f0a39e277e3a29ff56038aab1c",
+        "sha256": "f7cc2d9e4ce117e3a1580290e9b7d055a4d808468c6d115bd95c7a69fb143552"
+      },
+      "state": "preparing",
+      "target_digest": "b0944be0bc61ff902767d351dd768defa2c7f2484fdf0926dbd7627c78e99e66"
+    }
+  }
 }
