@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,p,j$ be integers with $1\\le j\\le p\\le n$.",
+      "id": "parameters",
+      "lean_fragment": "∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $i\\ge 1$ set $[i]_q=\\sum_{u=0}^{i-1}q^u$.",
+      "id": "q-integers",
+      "lean_fragment": "  let qInteger : ℕ → Polynomial ℤ := fun i =>\n    (Finset.range i).sum fun t => (Polynomial.X : Polynomial ℤ) ^ t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For nonnegative integers $m,r$ with $r\\le m$, use the type A q-Stirling numbers of the second kind\n$$\nS_q(m,r)=h_{m-r}([1]_q,\\ldots,[r]_q),\n$$\nwhere $h_d$ is the complete homogeneous symmetric polynomial of degree $d$, the sum of all monomials of total degree $d$ in the listed variables. Use $h_0=1$, including on the empty list, and set $S_q(m,r)=0$ for $r>m$.",
+      "id": "second-kind-stirling",
+      "lean_fragment": "  let stirling : ℕ → ℕ → Polynomial ℤ := fun m r =>\n    if r ≤ m then\n      MvPolynomial.eval (fun i : Fin r => qInteger (i.val + 1))\n        (MvPolynomial.hsymm (Fin r) (Polynomial ℤ) (m - r))\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such triple $(n,p,j)$, form the polynomial\n$$\n\\begin{aligned}\nS_2^{n,p,j}(q)={}&S_q(p,j)S_q(n,p)S_q(n+1,j+1)\\\\\n&-S_q(p+1,j+1)S_q(n+1,p+1)S_q(n,j).\n\\end{aligned}\n$$",
+      "id": "triple-product-difference",
+      "lean_fragment": "    let difference : Polynomial ℤ :=\n      stirling p j * stirling n p * stirling (n + 1) (j + 1) -\n        stirling (p + 1) (j + 1) * stirling (n + 1) (p + 1) * stirling n j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture that its coefficient sequence is log-concave. For a nonzero polynomial of degree $d$, put $a_t=[q^t]S_2^{n,p,j}(q)$ for $0\\le t\\le d$, including the zero coefficients at missing powers. Then\n$$\na_t^2\\ge a_{t-1}a_{t+1}\\qquad\\text{for all }1\\le t<d.\n$$\nThe condition is vacuous for the zero polynomial.",
+      "id": "coefficient-log-concavity",
+      "lean_fragment": "    ∀ t : ℕ, 1 ≤ t → t < difference.natDegree →\n      difference.coeff t ^ 2 ≥ difference.coeff (t - 1) * difference.coeff (t + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9f73fb5c008c90f0a39e277e3a29ff56038aab1c",
+  "reading": {
+    "en": {
+      "contribution": "The target states the second-kind branch on its own. It specifies the Stirling polynomials by evaluating complete homogeneous symmetric polynomials and checks every interior coefficient, including the neighbors of a missing power.",
+      "credit": "René Gy defined the triple-product difference and proposed its coefficient log-concavity in his paper On Certain Products of Three Stirling Numbers, published in Integers in 2026. He reported numerical verification through twenty for the largest index.",
+      "motivation": "The conjecture asks whether neighboring coefficients of the difference between two triple products of type A second-kind q-Stirling polynomials satisfy log-concavity for every admissible choice of the three indices.",
+      "statement": "For every such triple $(n,p,j)$, form the polynomial\n$$\n\\begin{aligned}\nS_2^{n,p,j}(q)={}&S_q(p,j)S_q(n,p)S_q(n+1,j+1)\\\\\n&-S_q(p+1,j+1)S_q(n+1,p+1)S_q(n,j).\n\\end{aligned}\n$$\n\nConjecture that its coefficient sequence is log-concave. For a nonzero polynomial of degree $d$, put $a_t=[q^t]S_2^{n,p,j}(q)$ for $0\\le t\\le d$, including the zero coefficients at missing powers. Then\n$$\na_t^2\\ge a_{t-1}a_{t+1}\\qquad\\text{for all }1\\le t<d.\n$$\nThe condition is vacuous for the zero polynomial.",
+      "title": "Gy’s coefficient log-concavity conjecture for type A q-Stirling differences of the second kind"
+    },
+    "zh": {
+      "contribution": "本站形式化单独陈述第二类分支，用完全齐次对称多项式在 q 整数前缀上的取值定义第二类数，并对每个内部幂次检验相邻系数，缺项以零计。",
+      "credit": "René Gy 在二〇二六年发表于 Integers 的论文 On Certain Products of Three Stirling Numbers 中定义了这个三重积差并提出系数对数凹猜想。论文报告对最大指标不超过二十的情形作了数值验证。",
+      "motivation": "对每组满足原文次序的三个整数，猜想要求 A 型第二类 q-Stirling 多项式的两个三重积之差，其相邻系数满足对数凹不等式。",
+      "statement": "对每组这样的 $(n,p,j)$，定义多项式\n$$\n\\begin{aligned}\nS_2^{n,p,j}(q)={}&S_q(p,j)S_q(n,p)S_q(n+1,j+1)\\\\\n&-S_q(p+1,j+1)S_q(n+1,p+1)S_q(n,j).\n\\end{aligned}\n$$\n\n猜想它的系数序列是对数凹的。若多项式非零且次数为 $d$，令 $a_t=[q^t]S_2^{n,p,j}(q)$，其中 $0\\le t\\le d$，并保留缺项的零系数。猜想要求对每个内部指标均有\n$$\na_t^2\\ge a_{t-1}a_{t+1}\\qquad(1\\le t<d).\n$$\n零多项式没有需要检验的指标。",
+      "title": "Gy 关于 A 型第二类 q-Stirling 数三重积差系数对数凹性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-034509-F7FB-TypeAQStirlingSecondKindDifferenceCoefficientLogConcavity",
+  "review_scope": {
+    "boundary_cases": "The allowed equalities between parameters are included and give identical products at either equality boundary. The degree-zero convention governs diagonal Stirling factors. Zero and linear polynomials have no interior index.",
+    "correspondence": {
+      "conclusion": "For each fixed triple the coefficient square is at least the product of its two adjacent coefficients at every interior exponent. Missing coefficients are zero and the zero polynomial has no interior exponents.",
+      "correspondence": "The finite sum supplies each q-integer, evaluation supplies each Stirling factor, and the signed polynomial difference uses the same six pairs of indices. Natural degree and coefficient extraction encode the complete adjacent inequality.",
+      "definitions": "Printed page 5 gives the complete homogeneous monomial sum and degree-zero convention. Printed page 15 evaluates it at the q-integer prefix to define second-kind numbers and gives the precise signed triple-product difference.",
+      "hypotheses": "The integers satisfy one at most j at most p at most n. The q-integer sequence is fixed by the source, and the target quantifies over all triples allowed by the displayed bounds.",
+      "reviewer": "site-review-QHm-Cp-ws75-TEPaYpgwM3lGSq72_bJjjeCvNZvs9Ik",
+      "scope": "The second-kind clause is an independently stated part of Gy’s 2026 coefficient conjecture. The first-kind clause and the coefficient nonnegativity and arbitrary-input questions have their own source locations and statements.",
+      "source_statement": "Printed page 15 in Section 5 asks for coefficient log-concavity of both type A differences immediately after Conjecture 5.2. The frozen statement takes the complete second-kind clause of that sentence."
+    },
+    "dependencies": "The target imports Mathlib for finite sums over natural number ranges, evaluation of complete homogeneous symmetric polynomials, multiplication and subtraction of integer polynomials, coefficient extraction, and natural degree.",
+    "domains": "The three indices and the coefficient exponent are natural numbers. The source bounds put all permitted integer indices in this domain. Polynomial arithmetic takes place over the integers, and extending coefficients to the reals preserves their order.",
+    "nonvacuity": "Taking n equal to three, p equal to two, and j equal to one produces two times the variable plus its square. The degree-one coefficient is an interior coefficient and requires the comparison with degrees zero and two.",
+    "preparer": "site-publication-9f73fb5c008c90f0a39e277e3a29ff56038aab1c",
+    "reviewer": "site-review-QHm-Cp-ws75-TEPaYpgwM3lGSq72_bJjjeCvNZvs9Ik",
+    "source_sha256": "f7cc2d9e4ce117e3a1580290e9b7d055a4d808468c6d115bd95c7a69fb143552",
+    "target_digest": "b0944be0bc61ff902767d351dd768defa2c7f2484fdf0926dbd7627c78e99e66"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "René Gy"
+    ],
+    "locator": "Section 5, printed page 15, the second-kind clause of the unnumbered coefficient log-concavity conjecture immediately after Conjecture 5.2.",
+    "path": "README.md",
+    "prior_credit": "René Gy defined the triple-product difference and proposed the coefficient log-concavity conjecture in his 2026 paper. He reported numerical verification through twenty for the largest index.",
+    "revision": "9f73fb5c008c90f0a39e277e3a29ff56038aab1c",
+    "sha256": "f7cc2d9e4ce117e3a1580290e9b7d055a4d808468c6d115bd95c7a69fb143552"
+  },
+  "source_digest": "f7cc2d9e4ce117e3a1580290e9b7d055a4d808468c6d115bd95c7a69fb143552",
+  "sources": {
+    "README.md": {
+      "sha256": "f7cc2d9e4ce117e3a1580290e9b7d055a4d808468c6d115bd95c7a69fb143552"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let qInteger : ℕ → Polynomial ℤ := fun i =>\n    (Finset.range i).sum fun t => (Polynomial.X : Polynomial ℤ) ^ t\n  let stirling : ℕ → ℕ → Polynomial ℤ := fun m r =>\n    if r ≤ m then\n      MvPolynomial.eval (fun i : Fin r => qInteger (i.val + 1))\n        (MvPolynomial.hsymm (Fin r) (Polynomial ℤ) (m - r))\n    else 0\n  ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →\n    let difference : Polynomial ℤ :=\n      stirling p j * stirling n p * stirling (n + 1) (j + 1) -\n        stirling (p + 1) (j + 1) * stirling (n + 1) (p + 1) * stirling n j\n    ∀ t : ℕ, 1 ≤ t → t < difference.natDegree →\n      difference.coeff t ^ 2 ≥ difference.coeff (t - 1) * difference.coeff (t + 1)\n",
+    "state": "preparing",
+    "target_digest": "b0944be0bc61ff902767d351dd768defa2c7f2484fdf0926dbd7627c78e99e66"
+  },
+  "target_id": "proposition"
+}
